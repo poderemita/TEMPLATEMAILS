@@ -1,0 +1,104 @@
+{
+  "campaign": {
+    "id": "demo",
+    "goal": "Permission to send a sketch",
+    "sender": {
+      "name": "Lee",
+      "account": "lee@example.test",
+      "brand": "Paper Lab",
+      "voice": "Friendly, plainspoken",
+      "offer": "Custom guides",
+      "signature": "Lee, Paper Lab"
+    },
+    "segment": "Education",
+    "language": "en-US",
+    "cadence": "standard",
+    "max_age_days": 90,
+    "daily_limit": 10,
+    "domain_limit": 2,
+    "experiment": "intro",
+    "variable": "subject"
+  },
+  "recipient": {
+    "id": "ORG-1",
+    "name": "Example Studio",
+    "address": "contact@example.test",
+    "company": "Example Studio",
+    "zone": "America/New_York",
+    "suppressed": false,
+    "eligibility_checked": true
+  },
+  "conversation": {
+    "thread": "t1",
+    "event_id": "e1",
+    "event": "initial",
+    "occurred": "2026-12-30T07:29:24.534339Z",
+    "summary": "First contact",
+    "commitment": null,
+    "resume": null,
+    "holidays": [],
+    "weekend": [
+      5,
+      6
+    ]
+  },
+  "evidence": [
+    {
+      "fact": "Participants sketch a leaf.",
+      "source": "https://example.test/walk",
+      "checked_on": "2026-12-30",
+      "verified": true,
+      "ratings": [
+        5,
+        4,
+        5,
+        5,
+        5
+      ]
+    }
+  ],
+  "strategy": {
+    "angle": "Practice between workshops",
+    "rationale": "An exercise can travel home.",
+    "alternative": "Staff time is unverified.",
+    "hypothesis": "A guide might help.",
+    "observation": 0,
+    "subject_rationale": "Names the actual exercise."
+  },
+  "message": {
+    "subject": "Your leaf sketch exercise",
+    "alternate_subject": "A field card for the next walk",
+    "body": "Hello, I noticed participants sketch a leaf on the walk. I design pocket guides. Would a sketch of a take-home card help?",
+    "cta": "Permission to send a sketch",
+    "assets": [],
+    "ratings": {
+      "facts": 5,
+      "personalization": 5,
+      "relevance": 5,
+      "naturalness": 5,
+      "empathy": 5,
+      "clarity": 5,
+      "subject": 5,
+      "narrative": 5,
+      "voice": 5,
+      "cta": 5,
+      "continuity": 5
+    },
+    "blockers": []
+  },
+  "sequence": [
+    {
+      "trigger": "No reply",
+      "timing": "Three business days",
+      "cancel_if": "Any response",
+      "draft": "Two panels could show a leaf in two seasons. Would an example be useful?"
+    },
+    {
+      "trigger": "Still silent",
+      "timing": "Five more business days",
+      "cancel_if": "Any response",
+      "draft": "I will leave the two-season idea with you. Thanks for reading."
+    }
+  ],
+  "icp_batch": null
+}

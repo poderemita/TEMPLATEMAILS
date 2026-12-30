@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "fact": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Fact",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Source",
+      "type": "string"
+    },
+    "checked_on": {
+      "format": "date",
+      "title": "Checked On",
+      "type": "string"
+    },
+    "verified": {
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "ratings": {
+      "items": {
+        "maximum": 5,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "title": "Ratings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fact",
+    "source",
+    "checked_on",
+    "verified",
+    "ratings"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "access_checked": {
+          "title": "Access Checked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference",
+        "version",
+        "access_checked"
+      ],
+      "title": "Asset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "subject": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Subject",
+      "type": "string"
+    },
+    "alternate_subject": {
+      "anyOf": [
+        {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Alternate Subject"
+    },
+    "body": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Body",
+      "type": "string"
+    },
+    "cta": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Cta",
+      "type": "string"
+    },
+    "assets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "ratings": {
+      "additionalProperties": {
+        "maximum": 5,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Ratings",
+      "type": "object"
+    },
+    "blockers": {
+      "items": {
+        "maxLength": 8000,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "subject",
+    "body",
+    "cta",
+    "ratings",
+    "blockers"
+  ],
+  "title": "Message",
+  "type": "object"
+}

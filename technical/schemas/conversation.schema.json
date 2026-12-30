@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "thread": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Thread",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Event",
+      "type": "string"
+    },
+    "occurred": {
+      "format": "date-time",
+      "title": "Occurred",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Summary",
+      "type": "string"
+    },
+    "commitment": {
+      "anyOf": [
+        {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commitment"
+    },
+    "resume": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resume"
+    },
+    "holidays": {
+      "default": [],
+      "items": {
+        "format": "date",
+        "type": "string"
+      },
+      "title": "Holidays",
+      "type": "array"
+    },
+    "weekend": {
+      "default": [
+        5,
+        6
+      ],
+      "items": {
+        "maximum": 6,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Weekend",
+      "type": "array"
+    }
+  },
+  "required": [
+    "thread",
+    "event_id",
+    "event",
+    "occurred",
+    "summary"
+  ],
+  "title": "Conversation",
+  "type": "object"
+}

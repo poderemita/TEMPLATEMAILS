@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "draft",
+        "schedule",
+        "send",
+        "share",
+        "book",
+        "sheet",
+        "form"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "checked_at": {
+      "format": "date-time",
+      "title": "Checked At",
+      "type": "string"
+    },
+    "latest_event": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Latest Event",
+      "type": "string"
+    },
+    "account": {
+      "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+      "title": "Account",
+      "type": "string"
+    },
+    "recipient": {
+      "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+      "title": "Recipient",
+      "type": "string"
+    },
+    "scope": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Scope",
+      "type": "string"
+    },
+    "thread_current": {
+      "title": "Thread Current",
+      "type": "boolean"
+    },
+    "no_duplicate": {
+      "title": "No Duplicate",
+      "type": "boolean"
+    },
+    "exclusions_clear": {
+      "title": "Exclusions Clear",
+      "type": "boolean"
+    },
+    "policy_checked": {
+      "title": "Policy Checked",
+      "type": "boolean"
+    },
+    "assets_checked": {
+      "title": "Assets Checked",
+      "type": "boolean"
+    },
+    "sender_ready": {
+      "title": "Sender Ready",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "action",
+    "checked_at",
+    "latest_event",
+    "account",
+    "recipient",
+    "scope",
+    "thread_current",
+    "no_duplicate",
+    "exclusions_clear",
+    "policy_checked",
+    "assets_checked",
+    "sender_ready"
+  ],
+  "title": "Preflight",
+  "type": "object"
+}

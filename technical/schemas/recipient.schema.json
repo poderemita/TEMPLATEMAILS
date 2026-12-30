@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Name",
+      "type": "string"
+    },
+    "address": {
+      "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+      "title": "Address",
+      "type": "string"
+    },
+    "company": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Company",
+      "type": "string"
+    },
+    "zone": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Zone",
+      "type": "string"
+    },
+    "suppressed": {
+      "title": "Suppressed",
+      "type": "boolean"
+    },
+    "eligibility_checked": {
+      "title": "Eligibility Checked",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "address",
+    "company",
+    "zone",
+    "suppressed",
+    "eligibility_checked"
+  ],
+  "title": "Recipient",
+  "type": "object"
+}

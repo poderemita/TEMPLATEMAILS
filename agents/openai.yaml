@@ -1,0 +1,6 @@
+interface:
+  display_name: "TEMPLATEMAILS"
+  short_description: "Draft personal outreach and plan follow-ups by reply"
+  default_prompt: "Use $templatemails to research this recipient, explain your angle, and draft an outreach sequence for my approval."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "copy",
+        "draft",
+        "schedule",
+        "send",
+        "share",
+        "book",
+        "sheet",
+        "form"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "authorization": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Authorization",
+      "type": "string"
+    },
+    "scope": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Scope",
+      "type": "string"
+    },
+    "scheduled_for": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scheduled For"
+    }
+  },
+  "required": [
+    "version",
+    "action",
+    "authorization",
+    "scope"
+  ],
+  "title": "Approval",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "window_end": {
+      "format": "date",
+      "title": "Window End",
+      "type": "string"
+    },
+    "outcomes": {
+      "items": {
+        "enum": [
+          "sent",
+          "delivered",
+          "human_reply",
+          "positive",
+          "qualified",
+          "meeting",
+          "proposal",
+          "conversion",
+          "unique_click",
+          "bounce",
+          "opt_out",
+          "complaint",
+          "revision"
+        ],
+        "type": "string"
+      },
+      "title": "Outcomes",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "correction": {
+      "anyOf": [
+        {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correction"
+    },
+    "measured": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Measured",
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "window_end",
+    "outcomes"
+  ],
+  "title": "Performance",
+  "type": "object"
+}

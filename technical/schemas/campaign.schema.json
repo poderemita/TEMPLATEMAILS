@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "Sender": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "brand": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Brand",
+          "type": "string"
+        },
+        "voice": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Voice",
+          "type": "string"
+        },
+        "offer": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Offer",
+          "type": "string"
+        },
+        "signature": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "account",
+        "brand",
+        "voice",
+        "offer",
+        "signature"
+      ],
+      "title": "Sender",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "goal": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Goal",
+      "type": "string"
+    },
+    "sender": {
+      "$ref": "#/$defs/Sender"
+    },
+    "segment": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Segment",
+      "type": "string"
+    },
+    "language": {
+      "default": "en-US",
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Language",
+      "type": "string"
+    },
+    "cadence": {
+      "default": "standard",
+      "enum": [
+        "standard",
+        "creative"
+      ],
+      "title": "Cadence",
+      "type": "string"
+    },
+    "max_age_days": {
+      "default": 90,
+      "maximum": 365,
+      "minimum": 1,
+      "title": "Max Age Days",
+      "type": "integer"
+    },
+    "daily_limit": {
+      "default": 10,
+      "minimum": 1,
+      "title": "Daily Limit",
+      "type": "integer"
+    },
+    "domain_limit": {
+      "default": 2,
+      "minimum": 1,
+      "title": "Domain Limit",
+      "type": "integer"
+    },
+    "experiment": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Experiment"
+    },
+    "variable": {
+      "anyOf": [
+        {
+          "enum": [
+            "subject",
+            "hook",
+            "angle",
+            "cta",
+            "timing",
+            "length",
+            "link"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variable"
+    }
+  },
+  "required": [
+    "id",
+    "goal",
+    "sender",
+    "segment"
+  ],
+  "title": "Campaign",
+  "type": "object"
+}

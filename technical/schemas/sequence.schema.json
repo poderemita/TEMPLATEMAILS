@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "trigger": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Trigger",
+      "type": "string"
+    },
+    "timing": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Timing",
+      "type": "string"
+    },
+    "cancel_if": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Cancel If",
+      "type": "string"
+    },
+    "draft": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+      "title": "Draft",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trigger",
+    "timing",
+    "cancel_if",
+    "draft"
+  ],
+  "title": "Sequence",
+  "type": "object"
+}

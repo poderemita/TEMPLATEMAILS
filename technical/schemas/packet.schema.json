@@ -1,0 +1,618 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "access_checked": {
+          "title": "Access Checked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference",
+        "version",
+        "access_checked"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Campaign": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "goal": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Goal",
+          "type": "string"
+        },
+        "sender": {
+          "$ref": "#/$defs/Sender"
+        },
+        "segment": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Segment",
+          "type": "string"
+        },
+        "language": {
+          "default": "en-US",
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Language",
+          "type": "string"
+        },
+        "cadence": {
+          "default": "standard",
+          "enum": [
+            "standard",
+            "creative"
+          ],
+          "title": "Cadence",
+          "type": "string"
+        },
+        "max_age_days": {
+          "default": 90,
+          "maximum": 365,
+          "minimum": 1,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "daily_limit": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Daily Limit",
+          "type": "integer"
+        },
+        "domain_limit": {
+          "default": 2,
+          "minimum": 1,
+          "title": "Domain Limit",
+          "type": "integer"
+        },
+        "experiment": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Experiment"
+        },
+        "variable": {
+          "anyOf": [
+            {
+              "enum": [
+                "subject",
+                "hook",
+                "angle",
+                "cta",
+                "timing",
+                "length",
+                "link"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variable"
+        }
+      },
+      "required": [
+        "id",
+        "goal",
+        "sender",
+        "segment"
+      ],
+      "title": "Campaign",
+      "type": "object"
+    },
+    "Conversation": {
+      "additionalProperties": false,
+      "properties": {
+        "thread": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Thread",
+          "type": "string"
+        },
+        "event_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "occurred": {
+          "format": "date-time",
+          "title": "Occurred",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "commitment": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commitment"
+        },
+        "resume": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resume"
+        },
+        "holidays": {
+          "default": [],
+          "items": {
+            "format": "date",
+            "type": "string"
+          },
+          "title": "Holidays",
+          "type": "array"
+        },
+        "weekend": {
+          "default": [
+            5,
+            6
+          ],
+          "items": {
+            "maximum": 6,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Weekend",
+          "type": "array"
+        }
+      },
+      "required": [
+        "thread",
+        "event_id",
+        "event",
+        "occurred",
+        "summary"
+      ],
+      "title": "Conversation",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Fact",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Source",
+          "type": "string"
+        },
+        "checked_on": {
+          "format": "date",
+          "title": "Checked On",
+          "type": "string"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "ratings": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "title": "Ratings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact",
+        "source",
+        "checked_on",
+        "verified",
+        "ratings"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Message": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Subject",
+          "type": "string"
+        },
+        "alternate_subject": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternate Subject"
+        },
+        "body": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Body",
+          "type": "string"
+        },
+        "cta": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Cta",
+          "type": "string"
+        },
+        "assets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Asset"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "ratings": {
+          "additionalProperties": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Ratings",
+          "type": "object"
+        },
+        "blockers": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "body",
+        "cta",
+        "ratings",
+        "blockers"
+      ],
+      "title": "Message",
+      "type": "object"
+    },
+    "Recipient": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "address": {
+          "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+          "title": "Address",
+          "type": "string"
+        },
+        "company": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Company",
+          "type": "string"
+        },
+        "zone": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Zone",
+          "type": "string"
+        },
+        "suppressed": {
+          "title": "Suppressed",
+          "type": "boolean"
+        },
+        "eligibility_checked": {
+          "title": "Eligibility Checked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "company",
+        "zone",
+        "suppressed",
+        "eligibility_checked"
+      ],
+      "title": "Recipient",
+      "type": "object"
+    },
+    "Sender": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[a-zA-Z]{2,63}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "brand": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Brand",
+          "type": "string"
+        },
+        "voice": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Voice",
+          "type": "string"
+        },
+        "offer": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Offer",
+          "type": "string"
+        },
+        "signature": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "account",
+        "brand",
+        "voice",
+        "offer",
+        "signature"
+      ],
+      "title": "Sender",
+      "type": "object"
+    },
+    "Sequence": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Trigger",
+          "type": "string"
+        },
+        "timing": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Timing",
+          "type": "string"
+        },
+        "cancel_if": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Cancel If",
+          "type": "string"
+        },
+        "draft": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Draft",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trigger",
+        "timing",
+        "cancel_if",
+        "draft"
+      ],
+      "title": "Sequence",
+      "type": "object"
+    },
+    "Strategy": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Angle",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "alternative": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Alternative",
+          "type": "string"
+        },
+        "hypothesis": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "observation": {
+          "minimum": 0,
+          "title": "Observation",
+          "type": "integer"
+        },
+        "subject_rationale": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+          "title": "Subject Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "angle",
+        "rationale",
+        "alternative",
+        "hypothesis",
+        "observation",
+        "subject_rationale"
+      ],
+      "title": "Strategy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "campaign": {
+      "$ref": "#/$defs/Campaign"
+    },
+    "recipient": {
+      "$ref": "#/$defs/Recipient"
+    },
+    "conversation": {
+      "$ref": "#/$defs/Conversation"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "strategy": {
+      "$ref": "#/$defs/Strategy"
+    },
+    "message": {
+      "$ref": "#/$defs/Message"
+    },
+    "sequence": {
+      "items": {
+        "$ref": "#/$defs/Sequence"
+      },
+      "title": "Sequence",
+      "type": "array"
+    },
+    "icp_batch": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Icp Batch"
+    }
+  },
+  "required": [
+    "campaign",
+    "recipient",
+    "conversation",
+    "evidence",
+    "strategy",
+    "message",
+    "sequence"
+  ],
+  "title": "Packet",
+  "type": "object"
+}
