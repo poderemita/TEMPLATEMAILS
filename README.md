@@ -24,7 +24,7 @@ A useful first email gives the reader a reason to care. TEMPLATEMAILS picks a re
 Clone the skill into your Codex skills directory and open a new conversation in your project.
 
 ```sh
-git clone https://github.com/poderemita/TEMPLATEMAILS.git "$HOME/.codex/skills/templatemails"
+git clone https://github.com/poderemita/TEMPLATEMAILS.git "$HOME/.agents/skills/templatemails"
 ```
 
 For a single draft, try this fictional example.
@@ -48,3 +48,22 @@ US English is the default for drafts, instructions, and reports. Other languages
 Keep campaign data outside this public repository. The local database and reports can contain private information.
 
 [Skill instructions](SKILL.md) · [Campaign setup](technical/usage.md) · [Editorial review](references/quality.md) · [Delivery controls](references/operations.md)
+
+## Technical reference
+
+| Component | Details |
+| --- | --- |
+| Skill version | 2.0 |
+| Codex entry point | [Instructions](SKILL.md) |
+| Supporting material | [Task guides](references/) |
+| Runtime and integrations | Python 3.11+, Pydantic, openpyxl, and tzdata support campaign records, spreadsheets, and scheduling calculations. Drafting needs no mailbox connection. |
+
+**Installation check.** Open a new Codex session and invoke `$templatemails`. The installed folder should contain `SKILL.md` directly. Keep its supporting directories together and store project files separately.
+
+**Verification.** Review a sample draft against the supplied facts. Check reply and opt-out status before taking any delivery action.
+
+## Updates and support
+
+Review the [change history](https://github.com/poderemita/TEMPLATEMAILS/commits/main/) for fixes and enhancements. Record the commit ID when reproducing a result. To update, replace the complete skill folder from a single revision and repeat the verification step.
+
+For help, [open an issue](https://github.com/poderemita/TEMPLATEMAILS/issues) with the version, operating system, steps to reproduce, and expected and actual results. Remove credentials and private project data.
