@@ -49,6 +49,10 @@ Keep campaign data outside this public repository. The local database and report
 
 [Skill instructions](SKILL.md) · [Campaign setup](technical/usage.md) · [Editorial review](references/quality.md) · [Delivery controls](references/operations.md)
 
+## Optional prospect lookup
+
+The TEMPLATEMAILS lookup script reads ICPFINDER from `~/.codex/skills/icpfinder/`. If you use that integration, choose this location for ICPFINDER instead of the standalone ICPFINDER path. Keep only one installation of each skill. For any other location, pass the verified prospect details manually.
+
 ## Technical reference
 
 | Component | Details |
